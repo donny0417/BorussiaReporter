@@ -497,6 +497,9 @@ def fetch(history=None, official=None):
     for domain in OUTLETS:
         if domain in scraped:
             continue
+        if OUTLETS[domain][2] in config.EXTERNAL_SKIP_OUTLETS:
+            print(f"⏸️ {OUTLETS[domain][0]}: EXTERNAL_SKIP_OUTLETS 설정으로 수집 제외")
+            continue
         try:
             res = client.search(
                 query=QUERY,
