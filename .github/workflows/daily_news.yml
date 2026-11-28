@@ -65,6 +65,7 @@ jobs:
         # 스케줄 실행은 inputs가 비어 TARGET 기본값(prod = 본 카페)이 적용됨. 수동 실행에서 test를 고르면 모의 카페
         TARGET: ${{ github.event.inputs.target || 'prod' }}
         # 수집 제외 매체(쉼표 구분). Kicker 안정화 전까지 기본 제외. 포함하려면 저장소 Variables에 EXTERNAL_SKIP_OUTLETS=NONE
+        EXTERNAL_STRICT_DATE: ${{ vars.EXTERNAL_STRICT_DATE || '0' }}
         EXTERNAL_SKIP_OUTLETS: ${{ vars.EXTERNAL_SKIP_OUTLETS || 'KICKER' }}
         DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
         EXTERNAL_MODE: ${{ vars.EXTERNAL_MODE || 'summary' }}

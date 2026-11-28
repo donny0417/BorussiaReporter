@@ -30,7 +30,7 @@ DIRECT_SCRAPERS = {"rp-online.de": rp_scraper, "bild.de": bild_scraper}
 QUERY = "Borussia Mönchengladbach Gladbach"  # 도메인별로 1회씩 검색(편중 방지)
 DAYS = max(1, -(-config.EXTERNAL_MAX_AGE_HOURS // 24))  # Tavily 검색 범위(일). 24시간이면 1일 — 날짜 없는 결과도 이 범위 안으로 본다
 BERLIN = ZoneInfo("Europe/Berlin")
-RESULTS_PER_DOMAIN = 5
+RESULTS_PER_DOMAIN = 10
 PAYWALL_HEAD_CHARS = 600  # 내비/푸터의 상시 노출 문구 오판 방지: 제목+본문 앞부분만 검사
 MIN_IMAGE_BYTES = 10 * 1024  # 이보다 작으면 로고/플레이스홀더로 보고 첨부 안 함
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -472,6 +472,24 @@ def select_balanced(passed, max_total=None, max_per_outlet=None):
     return picked
 
 
+def _tavily_search(client, domain):
+    """최신 기사 위주 검색. 시간 단위 최신성(max_age_hours)+시작일(start_date)로 좁히고,
+    해당 파라미터를 API가 거부하면 기존 days 방식으로 한 번 더 시도한다(인증 오류는 그대로 전달)."""
+    base = dict(query=QUERY, topic="news", search_depth="basic",   # basic = 1 크레딧
+                max_results=RESULTS_PER_DOMAIN, include_domains=[domain],
+                include_raw_content=True)                          # 별도 extract 호출 불필요
+    start = (datetime.now(BERLIN) - timedelta(days=DAYS)).date().isoformat()
+    try:
+        return client.search(max_age_hours=config.EXTERNAL_MAX_AGE_HOURS, start_date=start, **base)
+    except Exception as e:
+        msg = str(e).lower()
+        if "api key" in msg or "unauthorized" in msg:
+            raise
+        print(f"   ℹ️ Tavily 최신성 파라미터 거부({domain}): {str(e)[:80]} → days={DAYS}로 재시도")
+        return client.search(days=DAYS, **base)
+
+
+
 def fetch(history=None, official=None):
     """새로 번역할 외부 기사 리스트를 반환한다. history는 스킵 기록이 추가되어 갱신된다.
     official: 최근 공식 기사 목록(제목/도입부). 같은 내용의 외부 기사는 제외한다."""
@@ -501,15 +519,7 @@ def fetch(history=None, official=None):
             print(f"⏸️ {OUTLETS[domain][0]}: EXTERNAL_SKIP_OUTLETS 설정으로 수집 제외")
             continue
         try:
-            res = client.search(
-                query=QUERY,
-                topic="news",
-                search_depth="basic",          # 1 크레딧
-                days=DAYS,
-                max_results=RESULTS_PER_DOMAIN,
-                include_domains=[domain],
-                include_raw_content=True,      # 별도 extract 호출 불필요
-            )
+            res = _tavily_search(client, domain)
         except Exception as e:
             print(f"⚠️ Tavily 검색 실패 ({domain}): {e}")
             if "api key" in str(e).lower() or "unauthorized" in str(e).lower():
@@ -552,7 +562,7 @@ def fetch(history=None, official=None):
             if published:
                 print(f"   🗓️ [{outlet}] 본문 날짜로 게시일 추정 {published[0]:%Y-%m-%d}: {art['title'][:40]}")
         fresh = is_fresh(published)
-        if published is None and r.get("_tavily_window"):
+        if published is None and r.get("_tavily_window") and not config.EXTERNAL_STRICT_DATE:
             # Tavily가 날짜를 주지 않고 사이트(Kicker 등)가 봇 차단으로 읽히지 않는 경우:
             # 최근 DAYS일 범위로 검색된 결과이므로 허용한다(시각 순서는 범위 중간값으로 취급)
             published = (datetime.now(timezone.utc) - timedelta(hours=config.EXTERNAL_MAX_AGE_HOURS / 2), False)
