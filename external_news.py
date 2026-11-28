@@ -247,6 +247,34 @@ def resolve_published(tavily_value, url):
     return page or p
 
 
+_DATE_NUM_RE = re.compile(r"(?<!\d)(\d{1,2})\.\s?(\d{1,2})\.\s?(20\d{2})(?!\d)")
+_MONTHS = {"januar": 1, "februar": 2, "märz": 3, "maerz": 3, "april": 4, "mai": 5, "juni": 6, "juli": 7,
+           "august": 8, "september": 9, "oktober": 10, "november": 11, "dezember": 12}
+_DATE_TXT_RE = re.compile(r"(?<!\d)(\d{1,2})\.\s?(" + "|".join(_MONTHS) + r")\s+(20\d{2})(?!\d)", re.I)
+
+
+def date_from_text(title, content, now=None):
+    """게시 시각을 알 수 없을 때의 대체 수단: 제목+본문 앞부분에 적힌 날짜(27.11.2026 / 27. November 2026) 중
+    오늘 이전의 가장 최근 것을 (datetime, False)로 돌려준다. 없으면 None(미래 날짜는 경기 예고라 무시)."""
+    now = now or datetime.now(timezone.utc)
+    today = now.astimezone(BERLIN).date()
+    text = f"{title}\n{(content or '')[:3000]}"
+    found = []
+    for d, m, y in _DATE_NUM_RE.findall(text):
+        found.append((int(y), int(m), int(d)))
+    for d, mon, y in _DATE_TXT_RE.findall(text):
+        found.append((int(y), _MONTHS[mon.lower()], int(d)))
+    dates = []
+    for y, m, d in found:
+        try:
+            dt = datetime(y, m, d, tzinfo=BERLIN)
+        except ValueError:
+            continue
+        if dt.date() <= today:
+            dates.append(dt)
+    return (max(dates), False) if dates else None
+
+
 def is_fresh(published, now=None):
     """True/False, 게시 시각을 알 수 없으면 None. 날짜만 알면(시각 없음) 오늘·어제(독일 날짜) 기사를 허용한다."""
     if not published:
@@ -516,6 +544,10 @@ def fetch(history=None, official=None):
             record(history, art, status, why)
             continue
         published = resolve_published(r.get("published_date"), url)
+        if published is None:   # 메타에도 없으면 본문/제목에 적힌 날짜로 오래된 기사를 거른다
+            published = date_from_text(art["title"], r.get("raw_content"))
+            if published:
+                print(f"   🗓️ [{outlet}] 본문 날짜로 게시일 추정 {published[0]:%Y-%m-%d}: {art['title'][:40]}")
         fresh = is_fresh(published)
         if published is None and r.get("_tavily_window"):
             # Tavily가 날짜를 주지 않고 사이트(Kicker 등)가 봇 차단으로 읽히지 않는 경우:
