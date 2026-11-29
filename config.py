@@ -16,9 +16,9 @@ TAVILY_API_KEY = (os.getenv("TAVILY_API_KEY") or "").strip().strip("\"'")
 EXTERNAL_ENABLED = os.getenv("EXTERNAL_ENABLED", "1") == "1"
 EXTERNAL_MAX_POSTS = int(os.getenv("EXTERNAL_MAX_POSTS", "8"))          # 1회 실행당 총 상한
 # 같은 소식을 여러 매체가 쓴 경우 남길 매체의 우선순위(왼쪽이 우선, 매체 키 기준)
-EXTERNAL_OUTLET_PRIORITY = [k.strip().upper() for k in os.getenv("EXTERNAL_OUTLET_PRIORITY", "RP,KICKER,SKY,BILD").split(",") if k.strip()]
+EXTERNAL_OUTLET_PRIORITY = [k.strip().upper() for k in os.getenv("EXTERNAL_OUTLET_PRIORITY", "RP,SKY,BILD").split(",") if k.strip()]
 EXTERNAL_STRICT_DATE = os.getenv("EXTERNAL_STRICT_DATE", "0") == "1"  # 1이면 게시 시각을 끝내 알 수 없는 기사는 제외
-EXTERNAL_SKIP_OUTLETS = [k.strip().upper() for k in os.getenv("EXTERNAL_SKIP_OUTLETS", "").split(",") if k.strip()]  # 수집 제외 매체 키(예: KICKER)
+EXTERNAL_SKIP_OUTLETS = [k.strip().upper() for k in os.getenv("EXTERNAL_SKIP_OUTLETS", "").split(",") if k.strip()]  # 수집 제외 매체 키(예: BILD)
 EXTERNAL_MAX_PER_OUTLET = int(os.getenv("EXTERNAL_MAX_PER_OUTLET", "3"))  # 매체당 상한(한 매체 쏠림 방지)
 # 외부 기사 처리 방식: summary(기본, 인터뷰/기자회견만 전문 번역) | full(전부 전문 번역)
 EXTERNAL_MODE = os.getenv("EXTERNAL_MODE", "summary").lower()
