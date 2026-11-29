@@ -1,3 +1,4 @@
+import json
 import os
 import config
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -29,6 +30,40 @@ def _text(response):
     if not isinstance(text, str) and callable(text):   # 구버전: .text()가 메서드
         text = text()
     return str(text)
+
+
+_PLAYERS_CACHE = None
+
+
+def _players_rule():
+    """data/players.json의 선수 표기 사전을 프롬프트 블록으로 만든다. 파일이 없거나 깨졌으면 빈 문자열(기존 동작)."""
+    global _PLAYERS_CACHE
+    if _PLAYERS_CACHE is not None:
+        return _PLAYERS_CACHE
+    rule = ""
+    try:
+        with open(config.PLAYERS_FILE, encoding="utf-8") as f:
+            players = json.load(f)
+        lines = []
+        for p in players:
+            ko = (p.get("ko") or "").strip()
+            if not ko:
+                continue
+            de = (p.get("de") or "").strip()
+            lines.append(f"- {de} → {ko}" if de else f"- (원어 철자 미확인) → {ko}")
+        if lines:
+            rule = (
+                "\n\n[선수 표기 사전 (반드시 준수)]\n"
+                "아래는 보루시아 묀헨글라트바흐 소속 선수·스태프의 표준 한글 표기입니다. 기사에 같은 인물이 나오면 "
+                "전체 이름이든 성만 나오든(예: Kleindienst → 클라인딘스트) 항상 아래 표기만 사용하고, "
+                "다른 음역(예: 클라이딘스트)으로 바꿔 쓰지 마세요. 첫 언급 시 원어 병기 규칙은 그대로 따릅니다. "
+                "'원어 철자 미확인' 항목은 기사 속 철자가 한글 표기와 같은 인물을 가리키면 해당 표기를 쓰세요. "
+                "사전에 없는 인물은 외래어 표기법에 따릅니다.\n" + "\n".join(lines) + "\n"
+            )
+    except Exception as e:
+        print(f"⚠️ 선수 표기 사전을 읽지 못했습니다(사전 없이 진행): {e}")
+    _PLAYERS_CACHE = rule
+    return rule
 
 
 EXTERNAL_RULES = '''
@@ -67,7 +102,7 @@ SUMMARY_PROMPT = '''[Role]
 
 def summarize_article(raw_content, lang='de', outlet=''):
     """외부 매체 기사를 한국어 불릿 요약으로 변환합니다(번역보다 출력 토큰이 훨씬 적음)."""
-    prompt = SUMMARY_PROMPT.format(outlet=outlet, lang_name=LANG_NAMES.get(lang, lang))
+    prompt = SUMMARY_PROMPT.format(outlet=outlet, lang_name=LANG_NAMES.get(lang, lang)) + _players_rule()
     response = llm.invoke([SystemMessage(content=prompt), HumanMessage(content=raw_content)])
     return _text(response)
 
@@ -83,6 +118,7 @@ def translate_article(raw_content, lang='de', outlet=None):
         system_prompt = system_prompt.replace('독일어', lang_name)
     if outlet:
         system_prompt += EXTERNAL_RULES.format(outlet=outlet, lang_name=lang_name)
+    system_prompt += _players_rule()
     messages = [
         SystemMessage(content=system_prompt),
         HumanMessage(content=raw_content),
