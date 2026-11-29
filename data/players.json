@@ -11,7 +11,8 @@
   },
   {
     "ko": "이삭 리드베리",
-    "de_unverified": true
+    "de": "Isac Lidberg",
+    "surname": "Lidberg"
   },
   {
     "ko": "케빈 딕스",
@@ -20,11 +21,12 @@
   },
   {
     "ko": "얀 레슈친스키",
-    "de_unverified": true
+    "de": "Jan Leszczynski",
+    "surname": "Leszczynski"
   },
   {
     "ko": "이타쿠라 고",
-    "de": "Ko Itakura",
+    "de": "Ko Itakura/Kou Itakura",
     "surname": "Itakura"
   },
   {
@@ -34,7 +36,8 @@
   },
   {
     "ko": "엔조 레오폴트",
-    "de_unverified": true
+    "de": "Enzo Leopold",
+    "surname": "Leopold"
   },
   {
     "ko": "프랑크 오노라",
@@ -73,15 +76,18 @@
   },
   {
     "ko": "니콜라스 퀸",
-    "de_unverified": true
+    "de": "Nicolas Kühn",
+    "surname": "Kühn"
   },
   {
     "ko": "다비드 헤롤트",
-    "de_unverified": true
+    "de": "David Herold",
+    "surname": "Herold"
   },
   {
     "ko": "유힘 코노플리야",
-    "de_unverified": true
+    "de": "Yukhym Konoplia/Konoplya",
+    "surname": "Konoplia"
   },
   {
     "ko": "얀 올쇼브스키",
@@ -110,7 +116,8 @@
   },
   {
     "ko": "마티유 은게파크",
-    "de_unverified": true
+    "de": "Mathieu Nguefack",
+    "surname": "Nguefack"
   },
   {
     "ko": "와엘 모야",
@@ -124,7 +131,8 @@
   },
   {
     "ko": "우노 젠토",
-    "de_unverified": true
+    "de": "Zento Uno",
+    "surname": "Uno"
   },
   {
     "ko": "토비아스 지펠",
