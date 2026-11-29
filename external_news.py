@@ -1,4 +1,4 @@
-"""Tavily 검색으로 외부 매체(RP, Sky Sports, Bild, Kicker)의 BMG 기사를 수집한다.
+"""Tavily 검색으로 외부 매체(RP, Sky Sports, Bild)의 BMG 기사를 수집한다.
 
 비용 절감 원칙: LLM 번역 호출 전에 (1) 이미 처리한 URL, (2) 무관한 기사,
 (3) 유료(paywall) 기사를 모두 걸러낸다. 원문 본문은 저장하지 않고 메타데이터만 기록한다.
@@ -23,9 +23,8 @@ OUTLETS = {
     "rp-online.de": ("RP Online", "de", "RP"),
     "sport.sky.de": ("Sky Sport", "de", "SKY"),
     "bild.de": ("Bild", "de", "BILD"),
-    "kicker.de": ("Kicker", "de", "KICKER"),
 }
-# 직접 스크랩 가능한 매체(도메인 -> 모듈). Kicker는 봇 차단(DataDome), Sky는 403이라 Tavily 사용
+# 직접 스크랩 가능한 매체(도메인 -> 모듈). Sky는 403이라 Tavily 사용
 DIRECT_SCRAPERS = {"rp-online.de": rp_scraper, "bild.de": bild_scraper}
 QUERY = "Borussia Mönchengladbach Gladbach"  # 도메인별로 1회씩 검색(편중 방지)
 DAYS = max(1, -(-config.EXTERNAL_MAX_AGE_HOURS // 24))  # Tavily 검색 범위(일). 24시간이면 1일 — 날짜 없는 결과도 이 범위 안으로 본다
@@ -44,13 +43,13 @@ HISTORY_LIMIT = 300
 
 RELEVANT_RE = re.compile(r"gladbach|mönchengladbach|moenchengladbach|borussia|fohlen|\bBMG\b", re.I)
 PAYWALL_RE = re.compile(
-    r"BILDplus|BILD\s?plus|Bild\+|kicker\s?plus|\bRP\+|RP\s?Plus|Plus-Artikel|"
+    r"BILDplus|BILD\s?plus|Bild\+|\bRP\+|RP\s?Plus|Plus-Artikel|"
     r"Jetzt weiterlesen|weiterlesen mit|Nur für Abonnenten|Exklusiv für Abonnenten|"
     r"WOW-Abo|Sky Sport Abo|Mit WOW weiterlesen",
     re.I,
 )
 LIVETICKER_RE = re.compile(r"live-?ticker", re.I)
-PAYWALL_URL_RE = re.compile(r"/plus/|bild-plus|/plus-|kicker-plus", re.I)
+PAYWALL_URL_RE = re.compile(r"/plus/|bild-plus|/plus-", re.I)
 
 
 # ---------- 히스토리 (메타데이터만) ----------
@@ -431,7 +430,7 @@ def _outlet_rank(key):
 
 def drop_cross_duplicates(passed, history):
     """통과한 (시각, 기사) 목록에서 매체끼리 같은 소식을 다룬 기사를 묶어 대표 1건만 남긴다(LLM 1회, 실패 시 그대로).
-    대표 선택: 인터뷰/기자회견(전문 번역 대상) 우선 → 매체 우선순위(RP > Kicker > Sky > Bild) → 본문이 긴 기사 → 최신."""
+    대표 선택: 인터뷰/기자회견(전문 번역 대상) 우선 → 매체 우선순위(RP > Sky > Bild) → 본문이 긴 기사 → 최신."""
     if len(passed) < 2:
         return passed
     import translator
@@ -563,7 +562,7 @@ def fetch(history=None, official=None):
                 print(f"   🗓️ [{outlet}] 본문 날짜로 게시일 추정 {published[0]:%Y-%m-%d}: {art['title'][:40]}")
         fresh = is_fresh(published)
         if published is None and r.get("_tavily_window") and not config.EXTERNAL_STRICT_DATE:
-            # Tavily가 날짜를 주지 않고 사이트(Kicker 등)가 봇 차단으로 읽히지 않는 경우:
+            # Tavily가 날짜를 주지 않고 사이트가 봇 차단으로 읽히지 않는 경우:
             # 최근 DAYS일 범위로 검색된 결과이므로 허용한다(시각 순서는 범위 중간값으로 취급)
             published = (datetime.now(timezone.utc) - timedelta(hours=config.EXTERNAL_MAX_AGE_HOURS / 2), False)
             print(f"   🕒 [{outlet}] 게시 시각 불명 - Tavily {DAYS}일 검색 결과로 간주: {art['title'][:40]}")
