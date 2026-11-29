@@ -50,6 +50,7 @@ IMAGE_DIR = os.path.join(BASE_DIR, "borussia_images")
 HISTORY_FILE = os.path.join(BASE_DIR, "processed_titles.txt")
 DATA_DIR = os.path.join(BASE_DIR, "data")
 EXTERNAL_HISTORY_FILE = os.path.join(DATA_DIR, "external_history.json")
+PLAYERS_FILE = os.path.join(DATA_DIR, "players.json")  # 선수 한글 표기 사전(번역/요약 프롬프트에 주입)
 OFFICIAL_RECENT_FILE = os.path.join(DATA_DIR, "official_recent.json")  # 최근 공식 기사 제목/도입부(중복 비교용)
 
 if not os.path.exists(IMAGE_DIR):
