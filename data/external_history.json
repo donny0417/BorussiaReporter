@@ -421,5 +421,81 @@
   "status": "skipped_duplicate",
   "reason": "공식 기사와 중복: Borussia spielt 3:3 in Bremen",
   "recorded_at": "2026-11-29T01:20:47+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/borussia-moenchengladbach-sv-darmstadt-98-liveticker-zum-dfb-pokal_aid-79115875",
+  "title": "Dienstag ab 20.45 Uhr: Borussias Pokal-Duell mit Darmstadt im Liveticker",
+  "outlet": "RP Online",
+  "published": "2026-11-29T15:03:00+01:00",
+  "status": "skipped_irrelevant",
+  "reason": "liveticker",
+  "recorded_at": "2026-11-30T01:58:40+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/krise-in-gladbach-wie-sehr-hat-fuellkrug-die-blessin-elf-mental-getroffen_aid-159167851",
+  "title": "„Müssen irgendwann auch mal gewinnen“: Wie sehr hat Füllkrug Borussia mental getroffen?",
+  "outlet": "RP Online",
+  "published": "2026-11-29T13:09:00+01:00",
+  "status": "skipped_paywall",
+  "reason": "isAccessibleForFree=false",
+  "recorded_at": "2026-11-30T01:58:40+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/gladbach-fans-protestieren-mit-bullshit-bingo-in-bremen-gegen-dfl-ansetzungen_aid-159163343",
+  "title": "„Bullshit-Bingo“: Gladbach-Fans protestieren in Bremen gegen DFL-Ansetzungen",
+  "outlet": "RP Online",
+  "published": "2026-11-29T06:25:00+01:00",
+  "status": "skipped_paywall",
+  "reason": "isAccessibleForFree=false",
+  "recorded_at": "2026-11-30T01:58:40+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/borussia-werder-anhaenger-zeigen-hitlergruss-in-richtung-gladbach-fans_aid-159165937",
+  "title": "Polizeieinsatz nach Spielende: Werder-Anhänger zeigen Hitlergruß in Richtung Gladbach-Fans",
+  "outlet": "RP Online",
+  "published": "2026-11-28T17:50:00+01:00",
+  "status": "skipped_stale",
+  "reason": "2026-11-28 17:50 (>24h)",
+  "recorded_at": "2026-11-30T01:58:40+00:00"
+ },
+ {
+  "url": "https://sport.sky.de/fussball/artikel/bundesliga-uebertragung-alle-spiele-live-im-tv-und-stream/12385049/34089",
+  "title": "Bundesliga HEUTE LIVE auf Sky Sport: Übertragung des ...",
+  "outlet": "Sky Sport",
+  "published": "",
+  "status": "skipped_irrelevant",
+  "reason": "no BMG keyword",
+  "recorded_at": "2026-11-30T01:58:40+00:00"
+ },
+ {
+  "url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-so-verpennt-gladbach-die-rettung-6b0bc6cb741a4ef94784c0b8",
+  "title": "Borussia Mönchengladbach: SO verpennt Gladbach die Rettung",
+  "outlet": "Bild",
+  "published": "2026-11-29T12:39+00:00",
+  "status": "skipped_duplicate",
+  "reason": "공식 기사와 중복: Borussia spielt 3:3 in Bremen",
+  "recorded_at": "2026-11-30T01:58:48+00:00"
+ },
+ {
+  "url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-franck-honorat-macht-gladbach-hoffnung-6b0b0c497df78695bac97058",
+  "title": "Borussia Mönchengladbach: Franck Honorat macht Gladbach Hoffnung",
+  "outlet": "Bild",
+  "published": "2026-11-29T12:41+00:00",
+  "status": "posted",
+  "reason": "",
+  "recorded_at": "2026-11-30T01:59:07+00:00",
+  "compare_title": "Borussia Mönchengladbach: Franck Honorat macht Gladbach Hoffnung / [Bild] 프랑크 오노라가 브레멘전 선발 복귀 경기에서 멀티골을 터뜨리며 성공적인 복귀전을 치렀습니다",
+  "compare_lead": "프랑크 오노라(Franck Honorat)가 지난 9월 19일 마인츠전 이후 처음으로 베르더 브레멘(SV Werder Bremen)과의  3:3  무승부 경기에서 선발 라인업에 복귀했습니다.   오노라는 팀 내 최고 속도인  33.78km/h 를 기록함과 동시에 경기 최다 슈팅인  5회 를 시도해  2골 을 터뜨리는 맹활약을 펼쳤습니다.   두 번째 득점 직후 쥐가 나서 교체되었으나 결장 우려는 없으며, 독일 현지 시간 화요일  20시 45분 (한국 시간 수요일  새벽 4시 45분 )에 열리는 SV 다름슈타트 98(SV Darmst"
+ },
+ {
+  "url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-alexander-blessin-hat-kaum-winter-hoffnung-6b0bc6f77df78695bac976e8",
+  "title": "Borussia Mönchengladbach: Alexander Blessin hat kaum Winter-Hoffnung",
+  "outlet": "Bild",
+  "published": "2026-11-29T07:10+00:00",
+  "status": "posted",
+  "reason": "",
+  "recorded_at": "2026-11-30T01:59:35+00:00",
+  "compare_title": "Borussia Mönchengladbach: Alexander Blessin hat kaum Winter-Hoffnung / [Bild] 보루시아 묀헨글라트바흐의 라이너 본호프 회장과 알렉산더 블레신 감독이 겨울 이적시장을 두고 온도 차를 보였습니다",
+  "compare_lead": "Bild 는 보루시아 묀헨글라트바흐의 라이너 본호프(Rainer Bonhof) 회장이 SV 베르더 브레멘전( 3:3  무승부) 전 방송 인터뷰에서 재정적 여유와 필요성이 있다면 겨울 이적시장에서 선수 보강에 나설 수 있음을 내비쳤다고 보도했습니다.   반면 알렉산더 블레신(Alexander Blessin) 감독은 겨울 이적시장에 대한 기대감을 낮추며, 부상자들의 복귀와 현재 선수단에 대한 신뢰가 우선이라는 입장을 밝혔습니다.   블레신 감독은 로빈 하크(Robin Hack) 외에도 휴고 볼린(Hugo Bolin), 얀 레슈친스키(J"
  }
 ]
