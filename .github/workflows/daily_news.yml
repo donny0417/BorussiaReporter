@@ -2,7 +2,8 @@ name: Borussia News Auto Poster
 
 on:
   schedule:
-    - cron: '17 20 * * *'
+    # 21:47 UTC = 한국 시간 06:47 (GitHub 예약 실행은 부하에 따라 수 시간 지연될 수 있음)
+    - cron: '47 21 * * *'
   workflow_dispatch: # 이 설정이 있어야 "Run workflow" 버튼이 생깁니다!
     inputs:
       target:
