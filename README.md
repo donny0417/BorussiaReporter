@@ -22,6 +22,8 @@ RP Online(`rp_scraper.py`)과 Bild(`bild_scraper.py`)는 Tavily 대신 직접 �
 
 **수집원 전환(선택)**: Variable `EXTERNAL_SOURCE=medienspiegel`로 두면 구단 [Medienspiegel](https://www.borussia.de/medienspiegel)(Playwright)에서 기사 링크를 모으고, RP/Bild는 기사 페이지를 직접 읽어 본문·게시 시각을 얻습니다(Sky는 Tavily extract). 목록의 광고(Anzeige)·미지원 매체(Kicker, spox 등)는 제외하며, 목록을 못 읽으면 기존 방식으로 자동 대체됩니다. 기본값은 `direct`(기존 방식).
 
+Medienspiegel 방식에서는 spox·GladbachLive 기사도 수집하며(파서 없이 기사 페이지 메타 + Tavily extract), 게시판은 "기타" 1개(`NAVER_MENU_ID_OTHER`, 테스트는 `NAVER_MENU_ID_OTHER_TEST`)를 공유합니다. 미설정이면 기본 게시판으로 올라갑니다.
+
 1회 업로드 상한은 `EXTERNAL_MAX_POSTS`(기본 8), 매체당 `EXTERNAL_MAX_PER_OUTLET`(기본 3)이며 매체별 라운드로빈으로 고릅니다. 전문 번역은 제목/URL에 Interview·Stimmen·Pressekonferenz·PK·im Gespräch가 있는 기사만 해당합니다.
 
 여러 매체가 같은 소식을 쓴 경우 `EXTERNAL_OUTLET_PRIORITY`(기본 `RP,SKY,BILD`) 순서로 한 매체 기사만 남깁니다(인터뷰·기자회견 기사는 항상 우선).
