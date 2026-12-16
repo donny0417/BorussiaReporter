@@ -107,10 +107,12 @@ def classify(result):
     title = result.get("title", "") or ""
     content = result.get("raw_content") or ""
     score = result.get("score", 1)
-    if score < MIN_SCORE and not RELEVANT_RE.search(f"{title} {url}"):  # 제목/URL에 팀명이 있으면 점수가 낮아도 후보
+    if result.get("_curated"):   # 구단 Medienspiegel이 고른 기사는 관련성 검사를 건너뛴다(제목에 팀명이 없는 경우가 많음)
+        pass
+    elif score < MIN_SCORE and not RELEVANT_RE.search(f"{title} {url}"):  # 제목/URL에 팀명이 있으면 점수가 낮아도 후보
         return "skipped_irrelevant", f"score={score:.2f}<{MIN_SCORE}"
     # 제목에 팀명이 없어도 URL(borussia-moenchengladbach 등)에 있으면 관련 기사로 본다
-    if not RELEVANT_RE.search(f"{title} {url} {content[:3000]}"):
+    if not result.get("_curated") and not RELEVANT_RE.search(f"{title} {url} {content[:3000]}"):
         return "skipped_irrelevant", "no BMG keyword"
     if LIVETICKER_RE.search(title):  # 경기 중계 로그는 요약 가치가 낮다(경기 후 리뷰 기사가 따로 나옴)
         return "skipped_irrelevant", "liveticker"
@@ -360,12 +362,12 @@ def _add_medienspiegel_candidates(candidates, seen):
             candidates[url] = {
                 "url": url, "title": art["title"] or it["title"], "raw_content": art["content"], "score": 1.0,
                 "published_date": art["published"] or it["date"] or "", "_trusted": True,
-                "_paywalled": art["paywalled"],
+                "_paywalled": art["paywalled"], "_curated": True,
             }
             _PAGE_CACHE[url] = {"image": art["image"], "published": art["published"]}
         else:
             candidates[url] = {"url": url, "title": it["title"], "raw_content": "", "score": 1.0,
-                               "published_date": it["date"] or ""}
+                               "published_date": it["date"] or "", "_curated": True}
     return True
 
 
@@ -375,7 +377,7 @@ def _fill_missing_content(client, candidates):
     missing = [u for u, r in candidates.items()
                if len((r.get("raw_content") or "").strip()) < MIN_CONTENT_CHARS
                and not r.get("_trusted")
-               and RELEVANT_RE.search(f"{r.get('title', '')} {u}")]
+               and (r.get("_curated") or RELEVANT_RE.search(f"{r.get('title', '')} {u}"))]
     if not missing:
         return
     filled = 0
