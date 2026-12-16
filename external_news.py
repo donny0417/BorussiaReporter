@@ -24,7 +24,12 @@ OUTLETS = {
     "rp-online.de": ("RP Online", "de", "RP"),
     "sport.sky.de": ("Sky Sport", "de", "SKY"),
     "bild.de": ("Bild", "de", "BILD"),
+    # Medienspiegel로만 발견하는 매체(파서 없음 → 기사 페이지 메타 + Tavily extract). 게시판은 "기타" 1개를 공유한다
+    "spox.com": ("spox", "de", "OTHER"),
+    "gladbachlive.de": ("GladbachLive", "de", "OTHER"),
 }
+# Tavily 검색(direct 방식)을 하는 매체. 나머지는 Medienspiegel 목록에서만 수집한다
+SEARCH_DOMAINS = ("rp-online.de", "sport.sky.de", "bild.de")
 # 직접 스크랩 가능한 매체(도메인 -> 모듈). Sky는 403이라 Tavily 사용
 DIRECT_SCRAPERS = {"rp-online.de": rp_scraper, "bild.de": bild_scraper}
 QUERY = "Borussia Mönchengladbach Gladbach"  # 도메인별로 1회씩 검색(편중 방지)
@@ -560,7 +565,7 @@ def fetch(history=None, official=None):
     if not scraped:
         scraped = {domain for domain, scraper in DIRECT_SCRAPERS.items()
                    if _add_direct_candidates(candidates, seen, scraper)}
-    for domain in OUTLETS:
+    for domain in SEARCH_DOMAINS:
         if domain in scraped:
             continue
         if OUTLETS[domain][2] in config.EXTERNAL_SKIP_OUTLETS:
