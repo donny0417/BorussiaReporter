@@ -20,6 +20,8 @@ Translate articles from borussia.de and post it on Naver Cafe Borussia Park Kore
 
 RP Online(`rp_scraper.py`)과 Bild(`bild_scraper.py`)는 Tavily 대신 직접 스크랩합니다(목록 → 기사 페이지의 게시 시각/`isAccessibleForFree`/본문). 목록을 못 읽으면 해당 매체는 자동으로 Tavily로 대체됩니다. Sky(403)는 Tavily를 씁니다. Kicker는 자동 접근을 금지(robots.txt)하고 봇 차단이 있어 대상에서 제외했습니다. 라이브티커 기사는 제외합니다.
 
+**수집원 전환(선택)**: Variable `EXTERNAL_SOURCE=medienspiegel`로 두면 구단 [Medienspiegel](https://www.borussia.de/medienspiegel)(Playwright)에서 기사 링크를 모으고, RP/Bild는 기사 페이지를 직접 읽어 본문·게시 시각을 얻습니다(Sky는 Tavily extract). 목록의 광고(Anzeige)·미지원 매체(Kicker, spox 등)는 제외하며, 목록을 못 읽으면 기존 방식으로 자동 대체됩니다. 기본값은 `direct`(기존 방식).
+
 1회 업로드 상한은 `EXTERNAL_MAX_POSTS`(기본 8), 매체당 `EXTERNAL_MAX_PER_OUTLET`(기본 3)이며 매체별 라운드로빈으로 고릅니다. 전문 번역은 제목/URL에 Interview·Stimmen·Pressekonferenz·PK·im Gespräch가 있는 기사만 해당합니다.
 
 여러 매체가 같은 소식을 쓴 경우 `EXTERNAL_OUTLET_PRIORITY`(기본 `RP,SKY,BILD`) 순서로 한 매체 기사만 남깁니다(인터뷰·기자회견 기사는 항상 우선).
