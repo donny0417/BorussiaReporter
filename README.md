@@ -25,3 +25,9 @@ RP Online(`rp_scraper.py`)과 Bild(`bild_scraper.py`)는 Tavily 대신 직접 �
 1회 업로드 상한은 `EXTERNAL_MAX_POSTS`(기본 8), 매체당 `EXTERNAL_MAX_PER_OUTLET`(기본 3)이며 매체별 라운드로빈으로 고릅니다. 전문 번역은 제목/URL에 Interview·Stimmen·Pressekonferenz·PK·im Gespräch가 있는 기사만 해당합니다.
 
 여러 매체가 같은 소식을 쓴 경우 `EXTERNAL_OUTLET_PRIORITY`(기본 `RP,SKY,BILD`) 순서로 한 매체 기사만 남깁니다(인터뷰·기자회견 기사는 항상 우선).
+
+## 웹사이트용 번역 기사 (data/news_posts.json)
+카페 업로드가 성공할 때마다 번역 결과를 `data/news_posts.json`(최근 60건)에 남깁니다. BorussiaKoreaDotCom 사이트가 이 파일을 읽어 기사 상세 페이지를 보여 줍니다.
+- 공식 기사: 전문 번역. 외부 매체: 카페에 올린 그대로(요약, 인터뷰·기자회견은 전문).
+- 사진은 복사하지 않고 원본 URL만 저장합니다. 이 파일에 쓰다 실패해도 카페 업로드에는 영향이 없습니다(`site_posts.safe_save`).
+- 테스트: `python -m unittest tests.test_site_posts`

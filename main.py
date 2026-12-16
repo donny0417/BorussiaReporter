@@ -5,6 +5,8 @@ import translator
 import uploader
 import config
 import external_news
+import site_posts
+from datetime import datetime, timezone
 
 def run_external(token, official=None):
     """외부 매체(Tavily) 기사 수집 → 번역 → 업로드. 실패해도 공식 뉴스 흐름에 영향 없음."""
@@ -48,6 +50,15 @@ def run_external(token, official=None):
             continue
         ok = uploader.upload_single_article(post, token, menu_id=config.menu_id_for(art['key']))
         extra = None
+        if ok:
+            try:
+                lead = external_news.fetch_lead_image(art['url'])
+            except Exception:
+                lead = None
+            site_posts.safe_save(site_posts.build_entry(
+                'external', 'full' if external_news.needs_full_translation(art) else 'summary',
+                art['url'], art['outlet'], translated, lead_image=lead,
+                published_at=art.get('published_date')))
         if ok:   # 이후 실행에서 같은 소식을 다른 매체가 쓸 때 비교용(번역 제목 + 우리 요약 도입부만, 원문 아님)
             entry = external_news.make_official_entry(art['title'], translated)
             extra = {"compare_title": entry["title"], "compare_lead": entry["lead"]}
@@ -87,6 +98,10 @@ async def main():
                 'images': news.get('images', []),
                 'videos': news.get('videos', []),
                 'official_entry': external_news.make_official_entry(news['title'], translated_text, news['link']),
+                'site_entry': site_posts.build_entry(
+                    'official', 'full', news['link'], 'borussia.de', translated_text,
+                    images=news.get('images', []),
+                    published_at=datetime.now(timezone.utc).isoformat(timespec='seconds')),
             })
             print(f"✅ 번역 완료: {news['title']}")
         except Exception as e:
@@ -107,6 +122,7 @@ async def main():
             if success:
                 print(f"✅ 업로드 완료 [{i+1}/{len(ready_to_post)}]")
                 official_recent.append(post['official_entry'])
+                site_posts.safe_save(post['site_entry'])
             else:
                 print(f"❌ 업로드 실패 [{i+1}/{len(ready_to_post)}]")
             
