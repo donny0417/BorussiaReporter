@@ -65,6 +65,7 @@ jobs:
         TARGET: ${{ github.event.inputs.target || 'prod' }}
         # 수집 제외 매체 키(쉼표 구분, 예: BILD). 기본은 제외 없음
         EXTERNAL_STRICT_DATE: ${{ vars.EXTERNAL_STRICT_DATE || '0' }}
+        EXTERNAL_SOURCE: ${{ vars.EXTERNAL_SOURCE || 'direct' }}
         EXTERNAL_SKIP_OUTLETS: ${{ vars.EXTERNAL_SKIP_OUTLETS || '' }}
         DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '0' }}
         EXTERNAL_MODE: ${{ vars.EXTERNAL_MODE || 'summary' }}

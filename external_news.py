@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 
 import config
 import bild_scraper
+import medienspiegel_scraper
 import rp_scraper
 
 # 도메인 -> (표시명, 언어, 게시판 키). 게시판 키는 config.menu_id_for()의 환경변수 접미사로 쓰인다.
@@ -322,6 +323,47 @@ def _add_direct_candidates(candidates, seen, scraper):
     return True
 
 
+def _host_domain(url):
+    host = (urlparse(url).hostname or "").lower()
+    for domain in OUTLETS:
+        if host == domain or host.endswith("." + domain):
+            return domain
+    return None
+
+
+def _add_medienspiegel_candidates(candidates, seen):
+    """구단 Medienspiegel의 링크를 후보로 넣는다. RP/Bild는 기사 페이지를 직접 읽고(본문·게시 시각·유료 여부),
+    그 외(Sky 등)는 본문 없이 넣어 Tavily extract가 채운다. 목록을 못 읽으면 False(기존 방식으로 대체)."""
+    items = medienspiegel_scraper.collect(skip_urls=seen)
+    if not items:
+        return False
+    for it in items:
+        domain = _host_domain(it["url"])
+        if not domain:
+            continue   # 파서/게시판이 없는 매체(Transfermarkt, spox 등)는 제외
+        if OUTLETS[domain][2] in config.EXTERNAL_SKIP_OUTLETS:
+            continue
+        url = it["url"]
+        scraper = DIRECT_SCRAPERS.get(domain)
+        art = None
+        if scraper:
+            try:
+                art = scraper.parse_article(scraper._get(url), url)
+            except Exception as e:
+                print(f"   ⚠️ 기사 읽기 실패 ({domain}): {e}")
+        if art:
+            candidates[url] = {
+                "url": url, "title": art["title"] or it["title"], "raw_content": art["content"], "score": 1.0,
+                "published_date": art["published"] or it["date"] or "", "_trusted": True,
+                "_paywalled": art["paywalled"],
+            }
+            _PAGE_CACHE[url] = {"image": art["image"], "published": art["published"]}
+        else:
+            candidates[url] = {"url": url, "title": it["title"], "raw_content": "", "score": 1.0,
+                               "published_date": it["date"] or ""}
+    return True
+
+
 def _fill_missing_content(client, candidates):
     """Tavily 검색이 raw_content를 비우거나 너무 짧게 보낸 기사를 extract API로 보충한다.
     제목/URL이 BMG 관련인 것만 대상으로 해 크레딧을 아끼며(5 URL당 1크레딧), 실패해도 조용히 넘어간다."""
@@ -509,8 +551,15 @@ def fetch(history=None, official=None):
 
     candidates = {}
     # 직접 스크랩에 성공한 매체는 Tavily 검색에서 제외(크레딧 절약). 실패하면 Tavily로 대체한다.
-    scraped = {domain for domain, scraper in DIRECT_SCRAPERS.items()
-               if _add_direct_candidates(candidates, seen, scraper)}
+    scraped = set()
+    if config.EXTERNAL_SOURCE == "medienspiegel":
+        if _add_medienspiegel_candidates(candidates, seen):
+            scraped = set(OUTLETS)   # 매체별 직접 스크랩·Tavily 검색은 건너뜀
+        else:
+            print("⚠️ Medienspiegel 사용 불가 - 매체별 직접 스크랩으로 대체")
+    if not scraped:
+        scraped = {domain for domain, scraper in DIRECT_SCRAPERS.items()
+                   if _add_direct_candidates(candidates, seen, scraper)}
     for domain in OUTLETS:
         if domain in scraped:
             continue
