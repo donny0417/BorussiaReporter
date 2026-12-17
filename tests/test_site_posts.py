@@ -65,5 +65,28 @@ class Save(unittest.TestCase):
         site_posts.safe_save(self.entry(1), os.path.join(self.dir, "no", "such", "dir", "x.json"))
 
 
+class LeadImage(unittest.TestCase):
+    def test_returns_the_fetched_url(self):
+        self.assertEqual(site_posts.lead_image_for("https://a.b/c", lambda u: "https://img/x.jpg"), "https://img/x.jpg")
+
+    def test_a_failing_or_empty_fetch_gives_none(self):
+        def boom(u):
+            raise RuntimeError("down")
+        self.assertIsNone(site_posts.lead_image_for("https://a.b/c", boom))
+        self.assertIsNone(site_posts.lead_image_for("https://a.b/c", lambda u: None))
+        self.assertIsNone(site_posts.lead_image_for("https://a.b/c", lambda u: "javascript:x"))
+
+
+class OfficialEntry(unittest.TestCase):
+    def test_official_posts_use_the_lead_photo_and_drop_in_page_images(self):
+        e = site_posts.build_official_entry(
+            "https://www.borussia.de/news/x", "## 제목\n\n본문\n\n[[IMG:0]]\n",
+            images=[{"marker": "IMG:0", "url": "https://cdn/ad.jpg"}],
+            lead_image="https://cdn/hero.jpg", published_at="2026-12-17T01:00:00+00:00")
+        self.assertEqual(e["lead_image"], "https://cdn/hero.jpg")
+        self.assertEqual(e["images"], [])
+        self.assertEqual((e["kind"], e["mode"], e["source"]), ("official", "full", "borussia.de"))
+
+
 if __name__ == "__main__":
     unittest.main()

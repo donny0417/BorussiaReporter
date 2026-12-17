@@ -83,3 +83,19 @@ def safe_save(entry, path=POSTS_FILE):
         save(entry, path)
     except Exception as e:  # 웹사이트용 기록 실패가 카페 업로드를 막으면 안 된다
         print(f"⚠️ 웹사이트용 기사 저장 실패(무시): {e}")
+
+
+def lead_image_for(link, fetcher):
+    """기사 페이지의 대표 사진(og:image) URL. 실패/비정상 값이면 None (저장 실패가 업로드를 막지 않게)."""
+    try:
+        url = fetcher(link)
+    except Exception as e:
+        print(f"⚠️ 대표 사진 확인 실패(무시): {e}")
+        return None
+    return url if isinstance(url, str) and url.startswith(("http://", "https://")) else None
+
+
+def build_official_entry(link, translated_text, images=None, lead_image=None, published_at=None):
+    """공식 기사: 본문 속 사진에는 티켓/샵 광고 배너가 섞여 있어 저장하지 않고, 기사 대표 사진(og:image)만 씁니다."""
+    return build_entry("official", "full", link, "borussia.de", translated_text,
+                       images=[], lead_image=lead_image, published_at=published_at)

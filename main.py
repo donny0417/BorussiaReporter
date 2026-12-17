@@ -98,9 +98,9 @@ async def main():
                 'images': news.get('images', []),
                 'videos': news.get('videos', []),
                 'official_entry': external_news.make_official_entry(news['title'], translated_text, news['link']),
-                'site_entry': site_posts.build_entry(
-                    'official', 'full', news['link'], 'borussia.de', translated_text,
-                    images=news.get('images', []),
+                'site_entry': site_posts.build_official_entry(
+                    news['link'], translated_text,
+                    lead_image=site_posts.lead_image_for(news['link'], external_news.fetch_lead_image),
                     published_at=datetime.now(timezone.utc).isoformat(timespec='seconds')),
             })
             print(f"✅ 번역 완료: {news['title']}")

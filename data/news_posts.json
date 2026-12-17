@@ -44,13 +44,8 @@
   "link": "https://www.borussia.de/news/honorat-alles-in-dieses-spiel-werfen",
   "source": "borussia.de",
   "published_at": "2026-12-17T01:57:52+00:00",
-  "lead_image": null,
-  "images": [
-   {
-    "marker": "IMG:0",
-    "url": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_tujucm5of159pf80uer0uari4k/-FWEBP-S780x780"
-   }
-  ]
+  "lead_image": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_23crsq5p697pvc4ftjmenh250i",
+  "images": []
  },
  {
   "id": "47d10ff427",
@@ -61,7 +56,7 @@
   "link": "https://www.borussia.de/news/dfb-nachwuchsligen-gruppen-fuer-meister-und-hauptrunden-stehen-fest",
   "source": "borussia.de",
   "published_at": "2026-12-17T01:58:06+00:00",
-  "lead_image": null,
+  "lead_image": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_mi3gmlvfe14av0gcolst47lu0n/-FWEBP",
   "images": []
  },
  {
@@ -73,13 +68,8 @@
   "link": "https://www.borussia.de/news/stadionfuehrungen-an-heiligabend-und-silvester",
   "source": "borussia.de",
   "published_at": "2026-12-17T01:58:19+00:00",
-  "lead_image": null,
-  "images": [
-   {
-    "marker": "IMG:0",
-    "url": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_0glh215vp562tbsns5nuaqkp0d/-FWEBP-S600x600"
-   }
-  ]
+  "lead_image": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_1jkeruq2n50e5fugil3jsp827d/-FWEBP",
+  "images": []
  },
  {
   "id": "ef286917dc",
@@ -90,7 +80,7 @@
   "link": "https://www.borussia.de/news/ab-montag-tickets-fuer-fcabmg-verfuegbar",
   "source": "borussia.de",
   "published_at": "2026-12-17T01:58:30+00:00",
-  "lead_image": null,
+  "lead_image": "https://d2m68vyp61dni.cloudfront.net/image/975050198774/image_urkeo7069l3b1fgo3jehk38t6g/-FWEBP",
   "images": []
  },
  {
