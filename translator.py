@@ -1,6 +1,7 @@
 import json
 import os
 import config
+import terms
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import SystemMessage, HumanMessage
 from langchain_core.rate_limiters import InMemoryRateLimiter
@@ -102,9 +103,9 @@ SUMMARY_PROMPT = '''[Role]
 
 def summarize_article(raw_content, lang='de', outlet=''):
     """외부 매체 기사를 한국어 불릿 요약으로 변환합니다(번역보다 출력 토큰이 훨씬 적음)."""
-    prompt = SUMMARY_PROMPT.format(outlet=outlet, lang_name=LANG_NAMES.get(lang, lang)) + _players_rule()
+    prompt = SUMMARY_PROMPT.format(outlet=outlet, lang_name=LANG_NAMES.get(lang, lang)) + _players_rule() + terms.rule_text()
     response = llm.invoke([SystemMessage(content=prompt), HumanMessage(content=raw_content)])
-    return _text(response)
+    return terms.apply_terms(_text(response))
 
 
 def translate_article(raw_content, lang='de', outlet=None):
@@ -118,13 +119,13 @@ def translate_article(raw_content, lang='de', outlet=None):
         system_prompt = system_prompt.replace('독일어', lang_name)
     if outlet:
         system_prompt += EXTERNAL_RULES.format(outlet=outlet, lang_name=lang_name)
-    system_prompt += _players_rule()
+    system_prompt += _players_rule() + terms.rule_text()
     messages = [
         SystemMessage(content=system_prompt),
         HumanMessage(content=raw_content),
     ]
     response = llm.invoke(messages)
-    return _text(response)
+    return terms.apply_terms(_text(response))
 
 
 SYSTEM_PROMPT = '''[Role]
