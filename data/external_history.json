@@ -1930,5 +1930,34 @@
   "status": "skipped_paywall",
   "reason": "isAccessibleForFree=false",
   "recorded_at": "2026-12-18T01:04:08+00:00"
+ },
+ {
+  "url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-honorat-gestaendnis-es-steckt-im-kopf-6b23ffb12864999b0c26acfd",
+  "title": "Borussia Mönchengladbach: Honorat-Geständnis: „Es steckt im Kopf!“",
+  "outlet": "Bild",
+  "published": "2026-12-17T17:24:16.138Z",
+  "status": "skipped_stale",
+  "reason": "2026-12-17 18:24 (>24h)",
+  "recorded_at": "2026-12-19T00:58:24+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/gladbach-wunsch-transfers-der-fans-gesucht-jetzt-mitmachen_aid-160151909",
+  "title": "Nennen Sie uns Ihren Wunschspieler: Wen soll Borussia im Winter verpflichten?",
+  "outlet": "RP Online",
+  "published": "2026-12-17T14:41:00+01:00",
+  "status": "skipped_stale",
+  "reason": "2026-12-17 14:41 (>24h)",
+  "recorded_at": "2026-12-19T00:58:24+00:00"
+ },
+ {
+  "url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-gladbach-legende-koeppel-hilft-coach-blessin-6b2443fbc696b5361dcb3062",
+  "title": "Borussia Mönchengladbach: Gladbach-Legende Köppel hilft Coach Blessin",
+  "outlet": "Bild",
+  "published": "2026-12-18T11:08+00:00",
+  "status": "posted",
+  "reason": "",
+  "recorded_at": "2026-12-19T00:58:42+00:00",
+  "compare_title": "Borussia Mönchengladbach: Gladbach-Legende Köppel hilft Coach Blessin / [Bild] 보루시아 묀헨글라트바흐 레전드 호르스트 쾨펠이 알렉산더 블레신 감독과 선수단에 위기 극복 조언을 전달했습니다",
+  "compare_lead": "1970년대  보루시아 묀헨글라트바흐 에서  5회  우승을 경험한 구단 레전드  호르스트 쾨펠(Horst Köppel) 이 위기에 빠진 팀을 향해 조언을 전했다고 Bild가 보도했습니다.    BMG 는 최근 공식전  10경기 에서  1승 6패 에 그친  알렉산더 블레신(Alexander Blessin)  감독 체제에서 성적 부진을 겪고 있습니다.   오는 일요일  FC 샬케 04 전(독일 현지 시간  19시 30분 , 한국 시간 월요일 새벽  3시 30분 )에서 패할 경우,  BMG 는 승강 플레이오프권과 격차가  7점 까지 벌어"
  }
 ]
