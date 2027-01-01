@@ -2522,5 +2522,34 @@
   "status": "skipped_paywall",
   "reason": "isAccessibleForFree=false",
   "recorded_at": "2026-12-31T02:00:09+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/gladbach-so-laeuft-es-fuer-jan-urbich-bei-eintracht-braunschweig_aid-160722589",
+  "title": "U23-Torjäger der Vorsaison: Die Halbjahres-Bilanz von Gladbach-Leihgabe Urbich in Braunschweig",
+  "outlet": "RP Online",
+  "published": "2026-12-30T16:51:00+01:00",
+  "status": "skipped_stale",
+  "reason": "2026-12-30 16:51 (>24h)",
+  "recorded_at": "2027-01-01T02:11:56+00:00"
+ },
+ {
+  "url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-gladbach-bringt-berti-vogts-ins-museum-6b351e1c05caf6f0d912618a",
+  "title": "Borussia Mönchengladbach: Gladbach bringt Berti Vogts ins Museum",
+  "outlet": "Bild",
+  "published": "2026-12-31T05:01+00:00",
+  "status": "skipped_duplicate",
+  "reason": "공식 기사와 중복: Eine Ausstellung für einen Außergewöhnlichen / <기타> '전설의 80세",
+  "recorded_at": "2027-01-01T02:12:01+00:00"
+ },
+ {
+  "url": "https://rp-online.de/sport/fussball/borussia/bundesliga-nicht-nur-gladbach-feierte-wundersame-rettungen-mainz-sticht-heraus_aid-160666911",
+  "title": "Mutmacher zum Jahreswechsel: Wundersame Rettungen – So gelangen sie in Gladbach und anderswo",
+  "outlet": "RP Online",
+  "published": "2026-12-31T06:23+01:00",
+  "status": "posted",
+  "reason": "",
+  "recorded_at": "2027-01-01T02:12:16+00:00",
+  "compare_title": "Mutmacher zum Jahreswechsel: Wundersame Rettungen – So gelangen sie in Gladbach und anderswo / [RP Online] 보루시아 묀헨글라트바흐가 강등 위기 극복을 위해 과거와 타 클럽의 극적인 잔류 사례를 조명했습니다",
+  "compare_lead": "보루시아 묀헨글라트바흐(Borussia Mönchengladbach) 는  2026/27  시즌  14경기 에서 승점  6점 에 그쳐 잔류권과  7점  차로 뒤처져 있으나, 과거  1997/98  시즌과  2010/11  시즌에도 큰 승점 차를 뒤집고 잔류한 역사가 있다고 RP Online이 보도했습니다.    1997/98  시즌에는 주장  슈테판 에펜베르크(Stefan Effenberg) 를 중심으로 마지막  4경기 에서  3승 을 거뒀고,  2010/11  시즌에는  루시엔 파브르(Lucien Favre)  감독 부임 후 승강"
  }
 ]
